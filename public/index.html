@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ALEXA AI — Personal Agent</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">A</div><div><b>ALEXA AI</b><small>PERSONAL AGENT</small></div></div>
+    <button class="nav active" data-tab="chat">✦ <span>AI Assistant</span></button><button class="nav" data-tab="history">◷ <span>Chat History</span></button>
+    <button class="nav" data-tab="tasks">✓ <span>Tasks</span></button>
+    <button class="nav" data-tab="notes">▤ <span>Notes</span></button>
+    <button class="nav" data-tab="memory">✧ <span>Memory</span></button>
+    <div class="side-bottom"><div class="status-dot"></div><span id="connectionLabel">Checking connection…</span><button id="settingsOpen" class="settings-link">⚙ Settings</button></div>
+  </aside>
+  <main class="main">
+    <header><div><div class="eyebrow">ALEXA AI 4.0 · YOUR PERSONAL WORKSPACE</div><h1 id="pageTitle">AI Assistant</h1></div><div class="header-right"><span class="local-tag">● LOCAL APP</span><div class="avatar">A</div></div></header>
+    <section id="chatPanel" class="panel">
+      <div class="welcome" id="welcome"><div class="orb">✦</div><h2>Hey Mansoor, I'm Alexa. What's on your mind?</h2><p>Your personal AI assistant is ready. Ask, plan, learn, or create.</p><div class="suggestions"><button data-prompt="Help me plan my day.">Plan my day <span>↗</span></button><button data-prompt="Explain a difficult topic in simple steps.">Learn something <span>↗</span></button><button data-prompt="Help me brainstorm a project idea.">Brainstorm ideas <span>↗</span></button></div></div>
+      <div id="messages" class="messages"></div>
+      <form id="chatForm" class="composer"><button type="button" id="attachBtn" title="Upload file or photo">＋</button><input id="filePicker" type="file" accept="image/*,.pdf,.txt,.md,.csv,.json" multiple hidden><input id="cameraPicker" type="file" accept="image/*" capture="environment" hidden><button type="button" id="cameraBtn" title="Take a photo">📷</button><button type="button" id="micBtn" title="Voice input">🎙</button><button type="button" id="voiceToggle" title="Toggle spoken replies">🔊 Voice on</button><button type="button" id="conversationMode" title="Start or stop voice conversation">◎ Talk</button><select id="languageMode" class="mini-select" title="Reply language"><option value="auto">Auto</option><option value="telugu">తెలుగు</option><option value="english">English</option></select><label class="web-toggle"><input id="webSearchToggle" type="checkbox"> Web search</label><textarea id="prompt" rows="1" placeholder="Message your AI assistant…" required></textarea><button class="send" type="submit" title="Send">➤</button></form>
+      <div id="attachmentPreview" class="attachment-preview"></div><div class="disclaimer">AI can make mistakes. Web search uses Google Search grounding through Gemini when enabled. Check important information before acting.</div>
+    </section>
+    <section id="historyPanel" class="panel hidden"><div class="section-head"><div><h2>Chat history</h2><p>Your previous conversations saved on this browser.</p></div><button id="newChatBtn" class="primary">＋ New chat</button></div><div id="chatHistoryList" class="item-list"></div></section>
+    <section id="tasksPanel" class="panel hidden">
+      <div class="section-head"><div><h2>Your tasks</h2><p>Keep track of what you want to get done.</p></div></div>
+      <form id="taskForm" class="add-row"><input id="taskInput" placeholder="Add a task…" required><input id="taskDue" type="datetime-local" aria-label="Reminder time"><button class="primary">Add task</button></form><p class="muted">Reminders notify while Alexa is open in this browser. Allow notifications when prompted.</p><div id="taskList" class="item-list"></div>
+    </section>
+    <section id="memoryPanel" class="panel hidden">
+      <div class="section-head"><div><h2>Alexa memory</h2><p>Save details Alexa can use in future chats. Stored only in this browser.</p></div></div>
+      <form id="memoryForm" class="note-editor"><input id="memoryTitle" placeholder="Memory label (e.g. My preferences)" required><textarea id="memoryBody" placeholder="What should Alexa remember?" rows="5" required></textarea><button class="primary">Save memory</button></form><div id="memoryList" class="note-list"></div>
+    </section>
+    <section id="notesPanel" class="panel hidden">
+      <div class="section-head"><div><h2>Your notes</h2><p>Quick thoughts, ideas and reminders — saved in this browser.</p></div></div>
+      <form id="noteForm" class="note-editor"><input id="noteTitle" placeholder="Note title" required><textarea id="noteBody" placeholder="Write your note…" rows="5"></textarea><button class="primary">Save note</button></form><div id="noteList" class="note-list"></div>
+    </section>
+  </main>
+</div>
+<div id="settingsModal" class="modal hidden"><div class="modal-card"><button class="close" id="settingsClose">×</button><div class="eyebrow">CONFIGURATION</div><h2>Connect your AI</h2><p class="muted">Keys are saved to a local .env file on this laptop. Keep this app private.</p>
+  <label>AI provider</label><select id="provider"><option value="gemini">Google Gemini</option><option value="openai">OpenAI</option></select>
+  <label>Gemini API key</label><input id="geminiKey" type="password" placeholder="Paste Gemini API key">
+  <label>OpenAI API key</label><input id="openaiKey" type="password" placeholder="Paste OpenAI API key">
+  <div class="hint">Get keys from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> or <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI API keys</a>. API usage may cost money.</div>
+  <button id="saveSettings" class="primary full">Save settings</button><div id="settingsMessage" class="hint"></div>
+</div></div>
+<script src="app.js"></script>
+</body></html>
